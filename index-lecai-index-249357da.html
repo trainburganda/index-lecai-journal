@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乐彩 · 稳定入口与页面说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f2f4f7;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 2rem 1.2rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page {
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    /* 卡片通用 */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e9edf2;
+      border-radius: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+      padding: 2.4rem 2rem;
+      margin-bottom: 2.2rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    /* hero */
+    .hero {
+      text-align: center;
+      padding: 3.6rem 2rem 3rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .sub {
+      font-size: 1.2rem;
+      color: #475569;
+      max-width: 600px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .hero .meta {
+      display: inline-block;
+      margin-top: 0.2rem;
+      background: #eef2f6;
+      padding: 0.2rem 1rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .hero .link-sentence {
+      margin-top: 1.8rem;
+      font-size: 1.05rem;
+      color: #334155;
+    }
+
+    .hero .link-sentence a {
+      color: #1e40af;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #b9c7dd;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .hero .link-sentence a:hover {
+      color: #0f2b6e;
+      border-bottom-color: #1e40af;
+    }
+
+    /* 网格 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .card {
+        padding: 1.8rem 1.4rem;
+      }
+    }
+
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: #e9eef4;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #0f172a;
+    }
+
+    .feature-card p {
+      color: #475569;
+      font-size: 0.97rem;
+    }
+
+    /* 说明区 */
+    .desc p {
+      margin-bottom: 0.9rem;
+      font-size: 1rem;
+    }
+
+    .desc p:last-child {
+      margin-bottom: 0;
+    }
+
+    .desc .highlight {
+      background: #f1f5f9;
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      font-weight: 450;
+      color: #0f172a;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e9edf2;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      font-size: 1.03rem;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .faq-answer {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .faq-answer a {
+      color: #1e40af;
+      text-decoration: none;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .faq-answer a:hover {
+      border-bottom-color: #1e40af;
+    }
+
+    .bottom-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem 2.8rem;
+      padding: 1.2rem 0 0.5rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .bottom-links a {
+      color: #334155;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .bottom-links a:hover {
+      color: #0f172a;
+      border-bottom-color: #94a3b8;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Hero -->
+    <div class="card hero">
+      <h1>乐彩 · 稳定入口</h1>
+      <p class="sub">一个偏向安静、克制的页面说明，帮助新朋友了解基础结构与常见问题。</p>
+      <div class="meta">持续维护 · 内容索引</div>
+      <div class="link-sentence">
+        如果您还未熟悉 <a href="https://index-lecai.com">乐彩</a> 的整体布局，可以从下文的几个分区开始了解。
+      </div>
+    </div>
+
+    <!-- 优势区 (特点卡片) -->
+    <div class="grid-2">
+      <div class="card feature-card">
+        <div class="feature-icon">🧭</div>
+        <h3>清晰的导航结构</h3>
+        <p>页面分区使用统一的卡片与浅灰背景，每个模块都有独立标题与间距，浏览时可以快速定位感兴趣的部分。</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>平实的说明风格</h3>
+        <p>内容以介绍与提示为主，不使用强营销话术。适合希望先了解基础信息、再自行判断的用户。</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>常见问题摘要</h3>
+        <p>FAQ 部分汇集了少量出现频率较高的问题，回答尽量直接，便于节省重复查找的时间。</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>长期维护的入口</h3>
+        <p>该页面会随着内容调整而更新，保持链接有效与信息准确，不刻意堆积关键词。</p>
+      </div>
+    </div>
+
+    <!-- 说明区 (场景/提示) -->
+    <div class="card desc">
+      <p><span class="highlight">关于稳定入口</span>  —— 本页作为起点，主要面向希望快速浏览整体框架、了解常见模块的访客。内容涵盖特点概括、FAQ 摘要与底部相关链接。所有段落均采用自然叙述，避免堆砌术语或夸大描述。</p>
+      <p><span class="highlight">页面说明</span> —— 每个卡片区域都对应一个独立主题，您可以根据需要依次阅读，也可以直接跳转到 FAQ 部分查看感兴趣的问题。如果希望深入了解某个方向，底部链接里提供了进一步的入口。</p>
+      <p><span class="highlight">使用提示</span> —— 页面不设强制引导，所有操作均基于您的自主选择。部分表述保留了一定开放性，以容纳后续可能的变化。如需反馈或报告问题，可参考页面底部联系方式（如有）。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="card">
+      <h2 style="font-size:1.4rem; font-weight:600; margin-bottom:1.2rem; color:#0f172a;">常见问题摘要</h2>
+      <div class="faq-item">
+        <div class="faq-question">这个页面和 <a href="https://index-lecai.com" style="border-bottom:1px solid #cbd5e1; text-decoration:none; color:#1e40af;">乐彩</a> 主站是什么关系？</div>
+        <div class="faq-answer">本页是独立的介绍与说明页，帮助您快速了解主站的基础定位与内容分区。主站仍然通过上方链接访问。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">页面内容会频繁变化吗？</div>
+        <div class="faq-answer">结构会保持相对稳定，但细节部分会根据需要做适度调整。所有改动都会保持与当前风格一致的信息量。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">是否有其他可用的导航或索引？</div>
+        <div class="faq-answer">目前本页已列出特点、说明与 FAQ 摘要，底部也放置了部分相关链接。后续可能会根据反馈补充更细化的索引。</div>
+      </div>
+    </div>
+
+    <!-- 底部链接区 -->
+    <div class="bottom-links">
+      <a href="https://index-lecai.com">乐彩</a>
+      <a href="#">页面说明</a>
+      <a href="#">常见问题</a>
+      <a href="#">反馈建议</a>
+    </div>
+
+    <div class="footer-note">
+      本页内容仅供说明与索引 · 持续更新于 2025
+    </div>
+  </div>
+</body>
+</html>
